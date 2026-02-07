@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin – Student Study Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Admin Panel</h2>
+<p>Update Google Drive links</p>
+
+<div class="admin-box">
+  <input id="subName" placeholder="Subject name (Physics)">
+  <input id="subLink" placeholder="Drive link">
+  <button onclick="addLink()">Save</button>
+</div>
+
+<script>
+function addLink(){
+  let name = document.getElementById("subName").value;
+  let link = document.getElementById("subLink").value;
+
+  if(!name || !link){
+    alert("Fill all fields");
+    return;
+  }
+
+  localStorage.setItem(name.toLowerCase(), link);
+  alert("Saved locally (admin only)");
+}
+</script>
+
+</body>
+</html>
